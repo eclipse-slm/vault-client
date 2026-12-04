@@ -1,1 +1,37 @@
 # vault-client
+
+Java client for [HashiCorp Vault](https://www.vaultproject.io/) as used by Eclipse SLM.
+It wraps the Vault HTTP API (KV, PKI, ACL policies and identity groups, auth methods) and
+ships a Testcontainers based Vault for tests.
+
+| Module | Artifact | Content |
+|---|---|---|
+| `vault.model` | `org.eclipse.slm:vault.model` | request and response models, exceptions |
+| `vault.client` | `org.eclipse.slm:vault.client` | `VaultClient` with `kv()`, `pki()`, `acl()`, `auth()` |
+| `vault.testing` | `org.eclipse.slm:vault.testing` | `VaultTestContainer` for integration tests |
+
+Package: `org.eclipse.slm.vault.*`. Versions follow semantic versioning, starting with `1.0.0`.
+
+```xml
+<dependency>
+    <groupId>org.eclipse.slm</groupId>
+    <artifactId>vault.client</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+Snapshots are published to
+`https://central.sonatype.com/repository/maven-snapshots/`.
+
+## Build
+
+```
+mvn verify -Dgpg.skip=true
+```
+
+The tests start a Vault container with Testcontainers and need a Docker daemon.
+
+## History
+
+The code was extracted with its history from `common/common.vault` of
+[eclipse-slm/slm](https://github.com/eclipse-slm/slm).
