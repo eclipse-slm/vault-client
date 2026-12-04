@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -150,8 +151,12 @@ public class VaultClientAcl extends AbstractVaultClient {
             return groupNamesResponse.getData().get("keys");
         }
         catch (FeignResponseException e) {
-                throw new VaultRuntimeException("Could not get all group names", e);
+            // Vault answers a list request without any entries with 404
+            if (e.getStatusCode() == 404) {
+                return new ArrayList<>();
             }
+            throw new VaultRuntimeException("Could not get all group names", e);
+        }
     }
 
     public void createOrUpdateGroup(String groupName, GroupType groupType, List<String> policies) {
