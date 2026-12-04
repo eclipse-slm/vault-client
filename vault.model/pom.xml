@@ -4,13 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>common.vault.model</artifactId>
+    <artifactId>vault.model</artifactId>
     <packaging>jar</packaging>
 
     <parent>
-        <artifactId>common.vault</artifactId>
+        <artifactId>vault</artifactId>
         <groupId>org.eclipse.slm</groupId>
-        <version>${revision}</version>
+        <version>1.0.0-SNAPSHOT</version>
     </parent>
 
 </project>
