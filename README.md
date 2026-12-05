@@ -35,3 +35,7 @@ The tests start a Vault container with Testcontainers and need a Docker daemon.
 
 The code was extracted with its history from `common/common.vault` of
 [eclipse-slm/slm](https://github.com/eclipse-slm/slm).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
