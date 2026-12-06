@@ -5,6 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>vault.client</artifactId>
+    <name>Eclipse SLM - Vault client - client</name>
+    <description>Java client for HashiCorp Vault used by Eclipse SLM: KV, PKI, ACL and auth APIs.</description>
     <packaging>jar</packaging>
 
     <parent>
