@@ -60,10 +60,34 @@
 
     <profiles>
         <profile>
-            <!-- Javadoc jar of the Kotlin and Java sources, required by Maven Central for releases !-->
+            <!-- Release build: Javadoc jar of the Kotlin and Java sources (required by Maven Central for releases)
+                 and the check that neither this project nor any dependency is a snapshot !-->
             <id>release</id>
             <build>
                 <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <version>${maven.plugin.enforcer}</version>
+                        <executions>
+                            <execution>
+                                <id>enforce-release</id>
+                                <goals>
+                                    <goal>enforce</goal>
+                                </goals>
+                                <configuration>
+                                    <rules>
+                                        <requireReleaseVersion>
+                                            <message>A release build needs a release version, set it from the tag</message>
+                                        </requireReleaseVersion>
+                                        <requireReleaseDeps>
+                                            <message>A release must not depend on snapshots</message>
+                                        </requireReleaseDeps>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
                     <plugin>
                         <groupId>org.jetbrains.dokka</groupId>
                         <artifactId>dokka-maven-plugin</artifactId>
@@ -94,6 +118,7 @@
         <maven.plugin.surefire>3.5.4</maven.plugin.surefire>
         <maven.plugin.source>3.3.1</maven.plugin.source>
         <maven.plugin.dokka>2.2.0</maven.plugin.dokka>
+        <maven.plugin.enforcer>3.7.0</maven.plugin.enforcer>
         <maven.plugin.central-publishing>0.10.0</maven.plugin.central-publishing>
         <maven.plugin.gpg>3.2.8</maven.plugin.gpg>
         <!-- Signing is switched on by the publish workflow (-Dgpg.skip=false) !-->
