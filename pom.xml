@@ -6,7 +6,7 @@
 
     <groupId>org.eclipse.slm</groupId>
     <artifactId>vault</artifactId>
-    <version>1.2.0-SNAPSHOT</version>
+    <version>1.3.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Eclipse SLM - Vault client</name>
