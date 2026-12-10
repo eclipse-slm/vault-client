@@ -1,8 +1,9 @@
 # vault-client
 
-Java client for [HashiCorp Vault](https://www.vaultproject.io/) as used by Eclipse SLM.
+Java client for the Vault HTTP API as used by Eclipse SLM. SLM runs [OpenBao](https://openbao.org/) (the MPL 2.0
+fork of HashiCorp Vault with the same API); the client works with both.
 It wraps the Vault HTTP API (KV, PKI, ACL policies and identity groups, auth methods) and
-ships a Testcontainers based Vault for tests.
+ships a Testcontainers based OpenBao for tests.
 
 | Module | Artifact | Content |
 |---|---|---|
@@ -29,7 +30,7 @@ Snapshots are published to
 mvn verify -Dgpg.skip=true
 ```
 
-The tests start a Vault container with Testcontainers and need a Docker daemon.
+The tests start an OpenBao container (`openbao/openbao`) with Testcontainers and need a Docker daemon.
 
 ## History
 
