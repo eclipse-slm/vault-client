@@ -8,14 +8,14 @@ import org.testcontainers.containers.GenericContainer;
 
 public class VaultTestContainer extends GenericContainer<VaultTestContainer> {
 
-    private static final String VAULT_IMAGE = "hashicorp/vault:2.2.2";
+    private static final String VAULT_IMAGE = "openbao/openbao:2.7.3";
     private static final String VAULT_ROOT_TOKEN = "root";
     private static final int VAULT_PORT = 8200;
 
     public VaultTestContainer() {
         super(VaultTestContainer.VAULT_IMAGE);
-        this.withEnv("VAULT_DEV_ROOT_TOKEN_ID", VaultTestContainer.VAULT_ROOT_TOKEN);
-        this.withEnv("VAULT_DEV_LISTEN_ADDRESS", "0.0.0.0:" + VAULT_PORT);
+        this.withEnv("BAO_DEV_ROOT_TOKEN_ID", VaultTestContainer.VAULT_ROOT_TOKEN);
+        this.withEnv("BAO_DEV_LISTEN_ADDRESS", "0.0.0.0:" + VAULT_PORT);
         this.withExposedPorts(VaultTestContainer.VAULT_PORT);
         this.withExtraHost("localhost", "host-gateway");
     }
